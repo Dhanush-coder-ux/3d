@@ -1,0 +1,111 @@
+@import "tailwindcss";
+
+@theme {
+  --color-midnight: #120a21;
+  --color-midnight-soft: #1d1233;
+  --color-lavender: #c9b6f2;
+  --color-lavender-deep: #7a5ca8;
+  --color-blush: #f4b8d4;
+  --color-blush-soft: #fde2ef;
+  --color-champagne: #f3d59b;
+  --color-champagne-bright: #ffe8b8;
+  --color-pearl: #faf6ff;
+
+  --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-handwritten: "Dancing Script", "Brush Script MT", cursive;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+@layer base {
+  html,
+  body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    min-height: 100%;
+    background-color: #120a21;
+    color: #faf6ff;
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* Custom subtle scrollbar */
+  ::-webkit-scrollbar {
+    width: 4px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #120a21;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(243, 213, 155, 0.35);
+    border-radius: 9999px;
+  }
+}
+
+.font-display {
+  font-family: var(--font-serif);
+}
+
+.font-script {
+  font-family: var(--font-handwritten);
+}
+
+.glass-dream {
+  background: linear-gradient(
+    145deg,
+    rgba(250, 246, 255, 0.09) 0%,
+    rgba(201, 182, 242, 0.05) 55%,
+    rgba(244, 184, 212, 0.06) 100%
+  );
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(243, 213, 155, 0.24);
+  box-shadow: 0 18px 50px -12px rgba(10, 4, 22, 0.65),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+.text-champagne-glow {
+  text-shadow: 0 0 28px rgba(243, 213, 155, 0.4),
+    0 2px 16px rgba(18, 10, 33, 0.8);
+}
+
+.text-blush-glow {
+  text-shadow: 0 0 24px rgba(244, 184, 212, 0.42),
+    0 2px 14px rgba(18, 10, 33, 0.8);
+}
+
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+.animate-float-slow {
+  animation: floatSlow 5.5s ease-in-out infinite;
+}
+
+@keyframes pulseGlow {
+  0%, 100% {
+    opacity: 0.72;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.03);
+  }
+}
+
+.animate-pulse-glow {
+  animation: pulseGlow 3.6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-float-slow,
+  .animate-pulse-glow {
+    animation: none !important;
+  }
+}
